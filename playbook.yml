@@ -1,0 +1,29 @@
+---
+- hosts: all
+  become: yes
+
+  tasks:
+    - name: Aktualizacja repozytoriow
+      apt:
+        update_cache: yes
+
+    - name: Instalacja Apache
+      apt:
+        name: apache2
+        state: present
+
+    - name: Uruchomienie Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Utworzenie strony
+      copy:
+        content: |
+          <html>
+          <body>
+            <h1>Lab 9 Terraform + Ansible</h1>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
