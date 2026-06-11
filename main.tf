@@ -88,7 +88,7 @@ resource "azurerm_network_interface_security_group_association" "assoc" {
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
-  name                = "vm-lab9"
+  name                = "vm-lab10"
   resource_group_name = azurerm_resource_group.rg.name
   location            = "francecentral"
 
